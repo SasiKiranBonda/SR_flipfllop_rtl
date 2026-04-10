@@ -1,0 +1,48 @@
+`timescale 1ns/1ps
+
+module tb_sr_flipflop;
+
+    // Inputs
+    reg S;
+    reg R;
+    reg clk;
+
+    // Outputs
+    wire Q;
+    wire Q_bar;
+
+    // Instantiate the DUT (Device Under Test)
+    sr_flipflop uut (
+        .S(S),
+        .R(R),
+        .clk(clk),
+        .Q(Q),
+        .Q_bar(Q_bar)
+    );
+
+    // Clock generation (10ns period)
+    always #5 clk = ~clk;
+
+    // Stimulus
+    initial begin
+        // Initialize
+        clk = 0;
+        S = 0;
+        R = 0;
+
+        // Monitor values
+        $monitor("Time=%0t | S=%b R=%b | Q=%b Q_bar=%b", $time, S, R, Q, Q_bar);
+
+        // Test cases
+        #10 S = 0; R = 0;   // Hold
+        #10 S = 1; R = 0;   // Set
+        #10 S = 0; R = 0;   // Hold
+        #10 S = 0; R = 1;   // Reset
+        #10 S = 0; R = 0;   // Hold
+        #10 S = 1; R = 1;   // Invalid
+        #10 S = 0; R = 0;   // Back to Hold
+
+        #20 $finish;
+    end
+
+endmodule

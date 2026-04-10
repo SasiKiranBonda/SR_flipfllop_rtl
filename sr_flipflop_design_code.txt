@@ -1,0 +1,30 @@
+module sr_flipflop (
+    input S,      // Set
+    input R,      // Reset
+    input clk,    // Clock
+    output reg Q,
+    output reg Q_bar
+);
+
+always @(posedge clk) begin
+    case ({S, R})
+        2'b00: begin
+            Q <= Q;          // No change
+            Q_bar <= Q_bar;
+        end
+        2'b01: begin
+            Q <= 0;          // Reset
+            Q_bar <= 1;
+        end
+        2'b10: begin
+            Q <= 1;          // Set
+            Q_bar <= 0;
+        end
+        2'b11: begin
+            Q <= 1'bx;       // Invalid condition
+            Q_bar <= 1'bx;
+        end
+    endcase
+end
+
+endmodule
